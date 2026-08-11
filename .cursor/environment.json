@@ -1,0 +1,3 @@
+{
+  "install": "mvn -B -U dependency:go-offline -Pcloud,adobe-public -s ./.github/workflows/settings.xml || true\nnpm install --prefix content\nnpm install --prefix extensions/amp/content"
+}
