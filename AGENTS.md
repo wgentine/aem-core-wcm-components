@@ -64,3 +64,10 @@ required in this container.
   Maven build also invokes it via the frontend plugin during `content` packaging.
 - Integration test modules under `testing/it/*` compile as part of the reactor but their
   actual execution targets a live AEM instance and is not run in CI or here.
+
+### Cursor Automations (Bugbot / consistency / security)
+- Project Bugbot rules: [`.cursor/BUGBOT.md`](.cursor/BUGBOT.md)
+- Cloud Agent install for Autofix/Automations: [`.cursor/environment.json`](.cursor/environment.json)
+- Dashboard enablement checklist (Bugbot on every PR, consistency Automation, daily
+  Vulnerability Scanner → GitHub + Slack):
+  [`docs/cursor-automations-setup.md`](docs/cursor-automations-setup.md)
