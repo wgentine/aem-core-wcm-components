@@ -135,7 +135,7 @@ For extra demo surface (not required for the three primary goals):
 
 - Same Security Agents page → **Security Reviewer**
 - Triggers: Pull request opened + Pull request pushed
-- Tools: Comment on Pull Request (and optionally Slack)
+- Tools: Comment on Pull Request (and optionally Slack → `#adobe-demo`)
 - Reuse a shorter version of the security priorities from section 3
 
 ---
