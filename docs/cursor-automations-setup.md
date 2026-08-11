@@ -21,7 +21,7 @@ Complete these before enabling Automations:
 1. **GitHub App** — [cursor.com/dashboard/integrations](https://cursor.com/dashboard/integrations) → Connect GitHub → grant access to `wgentine/aem-core-wcm-components` (or the org that owns it).
 2. **Billing** — Paid Cursor plan with on-demand / Cloud Agent usage enabled ([spending](https://cursor.com/dashboard/spending#on-demand-usage)).
 3. **Autofix storage** — Not on Legacy Privacy Mode; storage must be enabled for Bugbot Autofix.
-4. **Slack** — Connect Slack from Integrations so the daily Vulnerability Scanner can post summaries.
+4. **Slack** — Connect Slack from Integrations so the daily Vulnerability Scanner can post summaries to **`#adobe-demo`**.
 5. **Merge this PR** (or ensure `.cursor/BUGBOT.md` and `.cursor/environment.json` are on the default branch) so agents see the guidance.
 6. **Cloud Environment** — Optionally create/link an environment at [Cloud Agents → Environments](https://cursor.com/dashboard/cloud-agents#environments) pointing at this repo so Autofix uses `.cursor/environment.json`.
 
@@ -98,7 +98,7 @@ Open **[Security Agents](https://cursor.com/automations/from-cursor/security)** 
 | --- | --- |
 | Repository | `wgentine/aem-core-wcm-components` |
 | Trigger | Scheduled / cron — **`0 9 * * *`** (09:00 UTC daily) |
-| Tools | **Create GitHub issue** (and/or **Open pull request**) **and** **Send to Slack** |
+| Tools | **Create GitHub issue** (and/or **Open pull request**) **and** **Send to Slack** → channel **`#adobe-demo`** |
 | Built-in Security Checks | Leave defaults enabled; add custom instructions below |
 
 ### Custom instructions (copy-paste)
@@ -119,13 +119,13 @@ Do not require a live AEM instance. Prefer findings evidenced in source.
 
 Reporting:
 1. Open a GitHub issue titled "Daily security scan — YYYY-MM-DD" summarizing actionable findings by severity (Critical / High / Medium / Low). Include file paths and brief remediation. If there are zero actionable findings, open a short issue noting a clean scan (or skip issue creation only if the product UI discourages empty issues — then Slack-only is fine).
-2. Send a Slack summary to the configured channel: severity counts, top 3 findings, and a link to the GitHub issue (and any fix PR).
+2. Send a Slack summary to #adobe-demo: severity counts, top 3 findings, and a link to the GitHub issue (and any fix PR).
 3. Open a fix PR only for clear, high-confidence, safe fixes (e.g. obvious secret removal, trivial XSS escape). Do not attempt large refactors. Reference the scan issue in the PR body.
 
 Read AGENTS.md for build context. Do not try to boot AEM.
 ```
 
-Configure the Slack tool to the demo channel you will use with Adobe. Save and **activate**.
+Configure the Slack tool target channel to **`#adobe-demo`**. Save and **activate**.
 
 ---
 
@@ -146,7 +146,7 @@ After dashboard setup:
 
 1. **Bugbot + consistency** — Open a small test PR (non-fork branch on this repo). Expect the `Cursor Bugbot` check and consistency comments (or a clean acknowledgment).
 2. **Autofix path** — Confirm Autofix is set to Create New Branch (do not inject buggy code until the separate demo step).
-3. **Daily scanner** — Trigger a manual run from the Automations UI if available, or wait for the first cron. Confirm a GitHub issue (or clean-scan note) **and** a Slack message.
+3. **Daily scanner** — Trigger a manual run from the Automations UI if available, or wait for the first cron. Confirm a GitHub issue (or clean-scan note) **and** a Slack message in **`#adobe-demo`**.
 4. **Later demo** — Inject deliberate buggy code on a PR; Bugbot should flag it and Autofix should open a **new-branch** fix PR.
 
 ---
